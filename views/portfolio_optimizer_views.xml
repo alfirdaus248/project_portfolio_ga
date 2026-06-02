@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_portfolio_optimizer_form" model="ir.ui.view">
+        <field name="name">portfolio.optimizer.form</field>
+        <field name="model">portfolio.optimizer</field>
+        <field name="arch" type="xml">
+            <form string="GA Portfolio Optimization">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="max_cost"/>
+                        <field name="max_resource"/>
+                        <field name="generation_count"/>
+                        <field name="population_size"/>
+                        <field name="mutation_rate"/>
+                    </group>
+
+                    <button name="action_run_optimization"
+                            type="object"
+                            string="Run GA Optimization"
+                            class="btn-primary"/>
+
+                    <button name="action_view_fitness_graph"
+                            type="object"
+                            string="View Fitness Graph"
+                            class="btn-secondary"/>
+
+                    <group string="Result Summary">
+                        <field name="best_fitness"/>
+                        <field name="result_text" nolabel="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Fitness per Generation">
+                            <field name="generation_line_ids" nolabel="1">
+                                <list>
+                                    <field name="generation"/>
+                                    <field name="name"/>
+                                    <field name="fitness"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_portfolio_optimizer_list" model="ir.ui.view">
+        <field name="name">portfolio.optimizer.list</field>
+        <field name="model">portfolio.optimizer</field>
+        <field name="arch" type="xml">
+            <list string="GA Portfolio Optimization">
+                <field name="name"/>
+                <field name="max_cost"/>
+                <field name="max_resource"/>
+                <field name="best_fitness"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_portfolio_optimizer_generation_graph" model="ir.ui.view">
+        <field name="name">portfolio.optimizer.generation.graph</field>
+        <field name="model">portfolio.optimizer.generation</field>
+        <field name="arch" type="xml">
+            <graph string="Fitness per Generation" type="line">
+                <field name="generation" type="row"/>
+                <field name="fitness" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_portfolio_optimizer_generation_list" model="ir.ui.view">
+        <field name="name">portfolio.optimizer.generation.list</field>
+        <field name="model">portfolio.optimizer.generation</field>
+        <field name="arch" type="xml">
+            <list string="Fitness per Generation">
+                <field name="generation"/>
+                <field name="name"/>
+                <field name="fitness"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_portfolio_optimizer" model="ir.actions.act_window">
+        <field name="name">GA Portfolio Optimization</field>
+        <field name="res_model">portfolio.optimizer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_portfolio_optimizer_root"
+              name="GA Portfolio"
+              sequence="90"/>
+
+    <menuitem id="menu_portfolio_optimizer"
+              name="Run Optimization"
+              parent="menu_portfolio_optimizer_root"
+              action="action_portfolio_optimizer"
+              sequence="10"/>
+</odoo>

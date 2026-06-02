@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_portfolio_optimizer,access.portfolio.optimizer,model_portfolio_optimizer,base.group_user,1,1,1,1
+access_portfolio_optimizer_generation,access.portfolio.optimizer.generation,model_portfolio_optimizer_generation,base.group_user,1,1,1,1

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="project_project_form_view_ga_fields" model="ir.ui.view">
+        <field name="name">project.project.form.ga.fields</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="GA Portfolio Optimization">
+                    <field name="ga_strategic_value"/>
+                    <field name="ga_cost"/>
+                    <field name="ga_risk"/>
+                    <field name="ga_duration"/>
+                    <field name="ga_resource"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
